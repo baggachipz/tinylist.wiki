@@ -38,6 +38,6 @@ Before compiling and running tinylist, make sure to set these environment variab
 * `DB_USER` (default: 'tinylist'): Admin user name created in the steps above.
 * `DB_PASS` (default: 'password'): Admin password created in the steps above.
 
-## That's it!#
+## That's it! ##
 
 All things considered, tinylist employs a relatively simple and standard CouchDB instance. With proper CORS and a secure admin password, it's locked down well against undesirable activity. Happy tinylisting!
