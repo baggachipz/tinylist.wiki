@@ -32,6 +32,11 @@ Starting with version 3 of CouchDB (and maddeningly undocumented), the `require_
 
 ![Screen shot](https://github.com/baggachipz/tinylist/blob/master/screenshots/enable-anonymous.png?raw=true)
 
+In the most recent versions, the "default security" parameter has been set to `admin_only`. That won't work here, we want anybody to be able to read from and write to their own database. We need to change that value to `everyone`:
+
+![Screen shot](https://github.com/baggachipz/tinylist/blob/master/screenshots/default-security.png?raw=true)
+
+
 ## Anonymous users still cannot create or destroy databases! ##
 Please note, even though this allows anonymous reading and writing of a database, the **creation** of these databases is still restricted to admins. In order to appease CouchDB, the [create-database.js server function](https://github.com/baggachipz/tinylist/blob/master/src/functions/create-database.js) exists. This allows the UI to call this endpoint, which will create the named database using the admin account. It is run on a web server (or in the case of the tinylist.app production install, as a 'serverless' Lambda function), and the endpoint of this service should be specified in the `CREATE_DB_URL` environment variable when compiling the web application. If you will be running this endpoint on your own web server, be sure to lock it down (via CORS) to only allow *your* web UI to call it; otherwise, it will be open to the world and somebody outside your system could create unlimited databases on the backend. That's bad, don't do that. If you're running the development server locally using `quasar dev`, that endpoint is configured and defaulted automatically in the `quasar.conf` file.
 
